@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>bitely</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--tx:#1d2a22;--mu:#56665d;--ac:#1f7a4d;--ac2:#e3f1e8;--bd:#d5dcd6;--wn:#a8470f;--wb:#fcefe4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a15;--card:#1a2620;--tx:#eef3ef;--mu:#a2b3a9;--ac:#5fd195;--ac2:#1f3a2b;--bd:#2f4036;--wn:#f2a56f;--wb:#3a2a1d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111a15;--card:#1a2620;--tx:#eef3ef;--mu:#a2b3a9;--ac:#5fd195;--ac2:#1f3a2b;--bd:#2f4036;--wn:#f2a56f;--wb:#3a2a1d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:4px 0}h2{font-size:21px;margin:0 0 10px}p{margin:6px 0}.mu{color:var(--mu);font-size:16px}
+nav{display:flex;gap:8px;margin:12px 0}nav button{flex:1;padding:10px 2px;font-size:16px}
+button,select,input{font:inherit;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:10px 12px;min-height:48px}
+button{cursor:pointer;font-weight:600}button.on,button.pr{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 140px}
+label{display:block;font-size:16px;color:var(--mu)}
+.bar{height:18px;background:var(--ac2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.big{font-size:40px;font-weight:700;line-height:1.1}
+.m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:12px}.m b{display:block;font-size:22px}
+.it{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--bd)}
+.it button{min-height:36px;padding:2px 10px}
+.wn{background:var(--wb);border-left:6px solid var(--wn);padding:10px 12px;border-radius:8px;margin:8px 0}
+.ov{overflow-x:auto}svg{width:100%;min-width:420px;height:auto}svg text{fill:var(--mu);font-size:12px}
+ul{padding-left:22px;margin:6px 0}
+
+/* bitely expressive visual refresh */
+:root{
+  --bg:#f3f7f1; --card:#ffffff; --tx:#18352a; --mu:#64786d;
+  --ac:#24734f; --ac2:#e4f2e8; --bd:#dce8df; --wn:#a65b22; --wb:#fff2e5;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101b16; --card:#192820; --tx:#edf7ef; --mu:#a9beb0;
+    --ac:#79d6a2; --ac2:#233d2e; --bd:#30483a; --wn:#f0b27c; --wb:#3b2c20;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101b16; --card:#192820; --tx:#edf7ef; --mu:#a9beb0;
+  --ac:#79d6a2; --ac2:#233d2e; --bd:#30483a; --wn:#f0b27c; --wb:#3b2c20;
+}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(119,190,143,.18), transparent 34rem),
+    radial-gradient(ellipse at 95% 18%, rgba(219,184,119,.14), transparent 30rem),
+    var(--bg);
+  color:var(--tx);
+  font:16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main{max-width:1040px;margin:0 auto;padding:34px 24px 56px}
+main>h1{
+  position:relative;display:flex;align-items:center;gap:12px;
+  margin:0;padding:28px 30px 4px;
+  font-size:clamp(30px,4vw,43px);letter-spacing:-1.5px;line-height:1.15;
+}
+main>p.mu:first-of-type{
+  margin:0 0 20px;padding:4px 30px 28px;
+  color:var(--mu);font-size:16px;
+}
+main>h1:before{
+  content:"";position:absolute;inset:0 0 -1px;z-index:-1;border-radius:26px;
+  background:linear-gradient(115deg,rgba(36,115,79,.13),rgba(255,255,255,.62) 62%,rgba(218,190,132,.18));
+  border:1px solid var(--bd);
+}
+nav{
+  position:sticky;top:10px;z-index:10;display:flex;gap:8px;
+  margin:18px 0 24px;padding:7px;border:1px solid var(--bd);
+  border-radius:18px;background:color-mix(in srgb,var(--card) 88%,transparent);
+  box-shadow:0 10px 28px rgba(23,55,39,.08);backdrop-filter:blur(14px);
+}
+nav button{
+  flex:1;border:0;border-radius:12px;background:transparent;
+  padding:11px 14px;min-height:46px;color:var(--mu);
+  font-size:15px;transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+nav button:hover{background:var(--ac2);color:var(--ac);transform:translateY(-1px)}
+nav button.on{background:var(--ac);color:white;box-shadow:0 5px 14px rgba(36,115,79,.2)}
+button,select,input{
+  font:inherit;color:var(--tx);background:var(--card);
+  border:1px solid var(--bd);border-radius:12px;padding:11px 13px;min-height:46px;
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+button{cursor:pointer;font-weight:650}
+button:hover{border-color:var(--ac);transform:translateY(-1px)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--ac) 35%,transparent);outline-offset:2px;
+}
+button.on,button.pr{
+  background:var(--ac);border-color:var(--ac);color:#fff;
+  box-shadow:0 5px 14px rgba(36,115,79,.16);
+}
+button.pr:hover,button.on:hover{filter:brightness(1.06)}
+.card{
+  position:relative;overflow:hidden;background:var(--card);
+  border:1px solid var(--bd);border-radius:22px;padding:22px;
+  margin:16px 0;box-shadow:0 10px 30px rgba(25,55,39,.055);
+  animation:cardIn .42s ease both;
+}
+.card:before{
+  content:"";position:absolute;top:0;left:22px;right:22px;height:3px;
+  border-radius:0 0 8px 8px;background:linear-gradient(90deg,var(--ac),transparent 75%);opacity:.65;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+h1,h2{font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+h2{font-size:20px;letter-spacing:-.35px;margin:0 0 14px}
+p{margin:8px 0}
+.mu{color:var(--mu);font-size:14px}
+.row{gap:12px}
+label{display:block;font-size:13px;font-weight:650;letter-spacing:.02em;color:var(--mu);margin-bottom:5px}
+.big{font-size:clamp(38px,5vw,54px);font-weight:800;letter-spacing:-2px;line-height:1.1;color:var(--ac)}
+.bar{height:13px;background:var(--ac2);border-radius:99px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#8bcf9e);border-radius:99px;transition:width .5s ease}
+.m{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:20px}
+.m>div{padding:14px 8px;border-radius:15px;background:var(--ac2);color:var(--mu);font-size:13px}
+.m b{display:block;font-size:22px;color:var(--tx);letter-spacing:-.5px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--bd)}
+.it button{min-height:32px;padding:3px 10px;border-radius:9px}
+.wn{background:var(--wb);border:1px solid color-mix(in srgb,var(--wn) 20%,transparent);border-left:4px solid var(--wn);padding:13px 15px;border-radius:13px;margin:10px 0;color:var(--tx)}
+details{border-top:1px solid var(--bd);padding-top:12px}
+summary{cursor:pointer;font-weight:650;color:var(--ac)}
+.ov{overflow-x:auto;border-radius:14px;background:color-mix(in srgb,var(--ac2) 35%,transparent);padding:10px 4px}
+svg{width:100%;min-width:420px;height:auto}
+svg text{fill:var(--mu);font-size:12px}
+ul{padding-left:22px;margin:10px 0}
+li{padding:3px 0}
+main>p.mu:last-child{
+  margin:28px 0 0;padding:16px 18px;border:1px solid var(--bd);
+  border-radius:15px;background:color-mix(in srgb,var(--card) 75%,transparent);
+  font-size:13px;
+}
+@media(max-width:640px){
+  main{padding:18px 13px 36px}
+  main>h1{padding:22px 18px 4px;font-size:30px}
+  main>p.mu:first-of-type{padding:4px 18px 20px}
+  nav{top:6px;gap:4px;padding:5px}
+  nav button{padding:9px 5px;font-size:13px}
+  .card{padding:18px;border-radius:18px}
+  .row>*{flex:1 1 100%}
+  .m{gap:6px}
+  .m>div{padding:11px 4px;font-size:11px}
+  .m b{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
+#v .card .row button{flex:1 1 210px;text-align:left;line-height:1.35}
+#v .wn{line-height:1.55}
+
+/* Responsive layout: desktop, tablet and mobile */
+html, body { width:100%; min-width:0; }
+body { overflow-x:hidden; }
+main { width:min(100%, 1200px); }
+#v, .card, .row, nav { min-width:0; }
+img, canvas, svg { max-width:100%; }
+
+@media (min-width: 1200px) {
+  main { padding-left:32px; padding-right:32px; }
+  #v { display:block; }
+  #v > .card { padding:26px; }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  main { width:100%; padding:24px 20px 44px; }
+  main>h1 { padding-left:22px; padding-right:22px; }
+  main>p.mu:first-of-type { padding-left:22px; padding-right:22px; }
+  .row>* { min-width:0; flex:1 1 180px; }
+}
+
+@media (max-width: 640px) {
+  html { -webkit-text-size-adjust:100%; }
+  main { width:100%; max-width:none; padding:14px 12px 30px; }
+  main>h1 { width:100%; padding:20px 16px 4px; font-size:clamp(27px, 8vw, 32px); }
+  main>p.mu:first-of-type { padding:4px 16px 18px; }
+  nav { width:100%; gap:4px; }
+  nav button { min-width:0; padding:9px 3px; font-size:clamp(11px, 3.2vw, 13px); white-space:normal; }
+  .card { width:100%; padding:16px; margin:12px 0; }
+  .row { width:100%; gap:9px; }
+  .row>* { min-width:0; width:100%; flex:1 1 100%; }
+  input, select, button { max-width:100%; }
+  .m { grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .m>div { min-width:0; overflow-wrap:anywhere; }
+  .m b { font-size:clamp(15px, 4.5vw, 19px); }
+  .it { min-width:0; flex-wrap:wrap; }
+  .it>* { min-width:0; }
+  .ov { max-width:100%; overflow-x:auto; }
+  .ov svg { width:100%; min-width:360px; }
+}
+
+@media (max-width: 380px) {
+  main { padding-left:9px; padding-right:9px; }
+  .card { padding:13px; }
+  nav { gap:2px; padding:4px; }
+  nav button { padding:8px 2px; font-size:11px; }
+  .m { gap:4px; }
+  .m>div { padding:9px 2px; font-size:10px; }
+}
+</style></head><body><main>
+<h1>🥗 bitely</h1><p class="mu">Calorie &amp; nutrition tracker for healthy ageing</p>
+<nav id="nav"></nav><div id="v"></div>
+<p class="mu">Educational project, not medical advice. Please check your calorie, protein and salt targets with your doctor or dietitian, especially if you have a medical condition.</p>
+</main>
+<script>
+// [name, serving, protein g, carbs g, fat g]  — kcal = 4P + 4C + 9F (Atwater factors)
+const F=[["Oatmeal","1 cup cooked",6,27,3],["Ragi porridge","1 cup",3,22,1],["Idli","2 pieces",4,20,.5],["Upma","1 cup",5,30,6],["Poha","1 cup",4,35,5],["Chapati/roti","1 medium",3,15,1],["Brown rice","1 cup cooked",5,45,2],["Dal (lentils)","1 cup cooked",18,40,1],["Sambar","1 cup",6,18,3],["Chickpeas","1 cup cooked",15,45,4],["Moong sprouts","1 cup",3,6,.2],["Mixed veg curry","1 cup",3,12,5],["Spinach, cooked","1 cup",5,7,.5],["Green salad","1 bowl",1,6,.3],["Vegetable soup","1 cup",3,10,2],["Curd/yogurt","1 cup",8,11,4],["Buttermilk","1 glass",3,5,1],["Milk, low-fat","1 cup",8,12,2.5],["Boiled egg","1 large",6,.6,5],["Grilled fish","100 g",22,0,5],["Chicken breast","100 g",31,0,3.6],["Tofu/paneer-lite","100 g",8,2,5],["Banana","1 medium",1,27,.4],["Apple","1 medium",.5,25,.3],["Papaya","1 cup",1,16,.4],["Almonds","10 nuts",2,2,5],["Walnuts","5 halves",2,2,9],["Olive/groundnut oil","1 tsp",0,0,4.5],["Beef, lean, cooked","100 g",27,0,10],["Pork, lean, cooked","100 g",27,0,9],["Mutton/lamb, cooked","100 g",25,0,14],["Chicken thigh, skinless","100 g",26,0,8],["Chicken curry (home style)","1 cup",20,6,12],["Dosa, plain","1 medium",3,20,3],["Moong dal dosa","1 medium",5,11,3],["Ragi dosa","1 medium",2.5,18,3],["Vegetable kurma","1 cup",4,14,11],["White rice, cooked","1 cup",4,45,.4],["Rasam","1 cup",1,6,1.5],["Sundal (chickpea)","1/2 cup",7,20,3],["Tea with milk, no sugar","1 cup",1.5,3,1.5],["Tea with milk, 1 tsp sugar","1 cup",1.5,7,1.5],["Coffee with milk, no sugar","1 cup",2,4,2],["Coffee with milk, 1 tsp sugar","1 cup",2,8,2],["Black tea or coffee","1 cup",0,.5,0],["Coconut chutney","2 tbsp",1,2,5],["Mint/coriander chutney","2 tbsp",.5,2,.5],["Tomato chutney","2 tbsp",.5,4,2],["Peanut chutney","2 tbsp",3,3,6],['Pongal (ven pongal)','1 cup',6,32,8],['Uttapam','1 medium',5,28,6],['Masala dosa','1 medium',6,40,10],['Medu vada','2 pieces',8,24,16],['Idiyappam','3 pieces',3,36,1],['Dhokla','3 pieces',6,24,4],['Besan chilla','1 medium',6,12,5],['Thepla','2 pieces',5,22,8],['Plain paratha','1 medium',4,25,8],['Aloo paratha','1 medium',6,35,10],['Puri','2 pieces',4,24,12],['Naan','1 piece',8,45,5],['Ragi mudde','1 ball',4,42,1],['Chole (chana masala)','1 cup',12,35,10],['Rajma curry','1 cup',12,35,6],['Dal tadka','1 cup',12,30,6],['Palak paneer','1 cup',14,9,18],['Paneer butter masala','1 cup',14,12,24],['Egg curry','1 cup',14,8,16],['Fish curry','1 cup',20,5,10],['Mutton curry','1 cup',22,6,20],['Tandoori chicken','2 pieces',30,3,10],['Aloo gobi','1 cup',4,20,9],['Bhindi fry','1 cup',3,12,8],['Baingan bharta','1 cup',3,12,8],['Poriyal/kootu (veg with coconut)','1 cup',3,12,7],['Avial','1 cup',3,12,10],['Curd rice','1 cup',6,32,5],['Lemon rice','1 cup',5,40,7],['Tamarind rice (puliyogare)','1 cup',5,42,8],['Vegetable pulao','1 cup',5,40,7],['Vegetable biryani','1 cup',7,45,10],['Chicken biryani','1 plate',25,60,18],['Khichdi','1 cup',8,35,5],['Pav bhaji','1 plate',10,60,15],['Samosa','1 piece',4,24,14],['Pakora/bajji','4 pieces',5,20,14],['Payasam/kheer','1/2 cup',4,28,6],['Gulab jamun','1 piece',2,24,7],['Sweet lassi','1 glass',6,30,4],['Coconut water','1 glass',.5,9,.2]];
+const C={diabetes:["Diabetes","Choose whole grains (ragi, oats, brown rice) and pair carbs with protein or vegetables; keep fruit portions moderate and avoid sugary drinks."],bp:["High blood pressure","Keep salt low (about 5 g/day or less): limit pickles, papad and packaged snacks; add potassium-rich foods like banana, spinach and curd."],heart:["Heart disease / cholesterol","Use small amounts of unsaturated oils, add nuts, fish and legumes, and limit fried food and ghee."],bone:["Osteoporosis","Include calcium (milk, curd, ragi, leafy greens) and ask your doctor about vitamin D and protein."],kidney:["Kidney disease","Protein, potassium and phosphorus often need limits. Follow your nephrologist’s numbers, as the generic protein target here may not apply."],weak:["Muscle loss / frailty","Spread protein across all meals (eggs, dal, curd, fish) and ask about gentle strength exercise."]};
+const DP={general:{t:"General healthy-ageing plan",f:"Vegetables (half the plate), whole grains and millets, dal and legumes, curd, fruit, nuts, fish or eggs, plenty of water.",l:"Sugar, sweets, deep-fried snacks, refined flour, excess salt and packaged food.",m:[["Breakfast","Ragi porridge or 2 idli with sambar, 1 fruit"],["Mid-morning","1 glass buttermilk"],["Lunch","2 rotis or 1 cup brown rice, 1 cup dal, 1 cup vegetable curry, salad, curd"],["Evening","Small handful of nuts, unsweetened tea"],["Dinner","Vegetable soup, 1–2 rotis, egg, fish or paneer, sautéed greens"]],n:"Eat at regular times and keep portions moderate."},diabetes:{t:"Diabetes plan",f:"Ragi, oats, millets, dal, sprouts, non-starchy vegetables, nuts, curd, fish, guava or apple.",l:"Sugar, sweets, fruit juice, white rice and maida in large amounts, big portions of banana, mango or potato.",m:[["Breakfast","Vegetable oats or 2 moong dosa with chutney"],["Mid-morning","1 guava or apple, or buttermilk"],["Lunch","2 multigrain rotis or ¾ cup brown rice, 1 cup dal, 1½ cups vegetables, salad, curd"],["Evening","Sprouts salad or 10 almonds"],["Dinner","Vegetable soup, 1–2 rotis, grilled fish, paneer or egg, greens"]],n:"Pair carbohydrates with protein or fibre and do not skip meals. If you take insulin or tablets, ask your doctor how to avoid low sugar."},bp:{t:"High blood pressure plan (DASH-style)",f:"Banana, spinach, curd, oats, beans, fruit, garlic, unsalted nuts, home-cooked food.",l:"Salt (aim for about 5 g a day or less), pickles, papad, namkeen, instant noodles, canned soups and ready masalas.",m:[["Breakfast","Oats or ragi porridge with milk and a banana"],["Mid-morning","Unsalted buttermilk or fruit"],["Lunch","2 rotis, dal with little salt, spinach sabzi, salad, curd"],["Evening","Unsalted nuts, coconut water"],["Dinner","Low-salt vegetable soup, brown rice, fish or legume curry"]],n:"Use lemon, herbs and spices instead of salt. Check with your doctor about potassium if you take certain BP tablets or have kidney problems."},heart:{t:"Heart disease and cholesterol plan",f:"Oats, legumes, fish twice a week, walnuts and almonds, vegetables, fruit, small amounts of olive or groundnut oil.",l:"Ghee, butter, deep-fried food, bakery items, red meat, full-cream dairy and coconut-heavy curries.",m:[["Breakfast","Oats with walnuts, 1 cup papaya"],["Mid-morning","1 apple"],["Lunch","Brown rice, dal, vegetable curry, salad, buttermilk"],["Evening","Roasted chana or 5 walnut halves"],["Dinner","Grilled fish or chickpea curry, 2 rotis, vegetable soup"]],n:"Cook with 3–4 tsp oil per day in total, and keep salt low."},bone:{t:"Osteoporosis plan (bone health)",f:"Milk, curd, paneer, ragi, leafy greens, sesame, almonds, eggs, small fish eaten with bones.",l:"Too much salt, colas, excess tea or coffee, smoking and alcohol.",m:[["Breakfast","Ragi porridge made with milk, a few almonds"],["Mid-morning","1 cup curd or buttermilk"],["Lunch","2 rotis, dal, methi or spinach sabzi, salad, curd"],["Evening","1 glass milk, small sesame chikki"],["Dinner","Egg, fish or paneer, vegetables, ragi roti"]],n:"Aim for roughly 1,200 mg calcium a day, get 15 minutes of morning sun, and ask your doctor about vitamin D."},kidney:{t:"Kidney disease plan",w:"Kidney diets depend on your stage and blood tests. This is only a general framework. Follow your nephrologist or renal dietitian for protein, potassium, phosphorus and fluid limits.",f:"Low-potassium vegetables (cabbage, cauliflower, bottle gourd, ridge gourd), apple, papaya in small portions, white rice, measured portions of protein as advised.",l:"Salt, high-potassium foods (banana, tomato, potato, spinach, coconut water, orange), high-phosphorus foods (colas, processed food, large amounts of nuts), extra fluids if restricted.",m:[["Breakfast","2 idli with low-salt chutney, or 1 egg-white omelette with bread"],["Mid-morning","1 apple"],["Lunch","1 cup white rice, small bowl of dal, bottle gourd sabzi, small curd"],["Evening","Unsalted puffed rice (murmura), weak tea"],["Dinner","2 rotis, cabbage sabzi, egg white or measured fish"]],n:"Vegetables can be soaked and boiled in plenty of water to reduce potassium, as your dietitian advises."},weak:{t:"Muscle loss and frailty plan",f:"Eggs, dal, curd, milk, fish, chicken, paneer, tofu, nuts, and energy-dense healthy foods.",l:"Skipping meals and filling up on tea, biscuits or other low-nutrient snacks.",m:[["Breakfast","2-egg omelette or besan chilla, 1 glass milk"],["Mid-morning","Curd with fruit"],["Lunch","2 rotis, 1 cup dal, paneer or chicken curry, vegetables"],["Evening","Sprouts with nuts, or milk"],["Dinner","Fish, egg or tofu, 1 cup rice or 2 rotis, vegetables, soup"]],n:"Aim for about 25–30 g protein per main meal, eat small frequent meals, and ask about gentle strength exercises."}};
+let NT="";
+// sample meals as [food index, servings]; indexes refer to the food list F
+const MM={general:[[[2,1],[8,1],[23,1]],[[16,1]],[[5,2],[7,1],[11,1],[13,1],[15,1]],[[25,1],[44,1]],[[14,1],[5,1],[18,1],[12,1]]],diabetes:[[[0,1]],[[23,1]],[[5,2],[7,1],[11,1.5],[13,1],[15,1]],[[10,1]],[[14,1],[5,1],[19,1],[12,1]]],bp:[[[0,1],[17,1],[22,1]],[[16,1]],[[5,2],[7,1],[12,1],[13,1],[15,1]],[[25,1]],[[14,1],[6,1],[19,1]]],heart:[[[0,1],[26,1],[24,1]],[[23,1]],[[6,1],[7,1],[11,1],[13,1],[16,1]],[[26,1]],[[19,1],[5,2],[14,1]]],bone:[[[1,1],[17,.5],[25,1]],[[15,1]],[[5,2],[7,1],[12,1],[13,1],[15,1]],[[17,1]],[[18,1],[11,1],[5,1]]],kidney:[[[2,2]],[[23,1]],[[37,1],[7,.5],[11,1],[15,.5]],[],[[5,2],[11,1]]],weak:[[[18,2],[17,1]],[[15,1],[22,1]],[[5,2],[7,1],[20,1],[11,1]],[[10,1],[25,1]],[[19,1],[6,1],[11,1],[14,1]]]};
+function mk(it){return Math.round(it.reduce((a,[i,q])=>a+kc(F[i][2],F[i][3],F[i][4])*q,0))}
+function addPlan(k,i){const M=VR(k,pv).it,ls=["Breakfast","Snack","Lunch","Snack","Dinner"],L=(S.log[day]=S.log[day]||[]);let n=0;(i<0?[0,1,2,3,4]:[i]).forEach(j=>(M[j]||[]).forEach(([f,q])=>{const x=F[f];L.push({n:(q!=1?q+"× ":"")+x[0],m:ls[j],p:x[2]*q,c:x[3]*q,f:x[4]*q,k:Math.round(kc(x[2],x[3],x[4])*q)});n++}));save();NT=`Added ${n} items to ${day==key(new Date())?"today":day}’s log. Open the Today tab to see them.`;render();scrollTo(0,0)}
+// two extra hand-checked menu variants per plan; each meal is [text, [[food index, servings]]]
+const AL={general:[[['Ragi porridge, 1 boiled egg, papaya',[[1,1],[18,1],[24,1]]],['Curd with a few almonds',[[15,1],[25,.5]]],['Brown rice, dal, home-style chicken curry, salad, buttermilk',[[6,1],[7,.75],[32,1],[13,1],[16,1]]],['1 apple',[[23,1]]],['Soup, 2 rotis, small portion lean mutton or beef (about 75 g, max twice a week), greens',[[14,1],[5,2],[28,.75],[12,1]]]],[['Plain dosa (2) with vegetable kurma (3/4 cup), 1 glass milk',[[33,2],[36,.75],[17,1]]],['1 banana',[[22,1]]],['2 rotis, dal, spinach, salad, curd',[[5,2],[7,1],[12,1],[13,1],[15,1]]],['Moong sprouts salad',[[10,1]]],['Rasam, brown rice, grilled fish, mixed vegetables',[[38,1],[6,1],[19,1],[11,1]]]]],diabetes:[[['Moong sprouts salad and 1 boiled egg',[[10,1],[18,1]]],['Buttermilk',[[16,1]]],['2 multigrain rotis, sambar, vegetables, salad, curd',[[5,2],[8,1],[11,1.5],[13,1],[15,1]]],['10 almonds',[[25,1]]],['Rasam, 1 roti, chicken or tofu, greens',[[38,1],[5,1],[20,1],[12,1]]]],[['Moong dal dosa (2) with mint chutney, 5 walnut halves',[[34,2],[46,1],[26,1]]],['Papaya (1 cup)',[[24,1]]],['3/4 cup brown rice, dal, spinach, salad, buttermilk',[[6,.75],[7,1],[12,1],[13,1],[16,1]]],['Chickpea sundal (1/2 cup), black tea',[[39,1],[44,1]]],['Soup, 2 rotis, fish, vegetables',[[14,1],[5,2],[19,1],[11,1]]]]],bp:[[['2 idli with low-salt sambar and mint chutney, 1 banana',[[2,1],[8,1],[46,1],[22,1]]],['Unsalted buttermilk',[[16,1]]],['Brown rice, low-salt dal, mixed vegetables, salad, curd',[[6,1],[7,1],[11,1],[13,1],[15,1]]],['Papaya',[[24,1]]],['Low-salt soup, 2 rotis, skinless chicken cooked with little salt, spinach',[[14,1],[5,2],[31,1],[12,1]]]],[['Ragi dosa (2) with low-salt mint chutney, 1 glass milk',[[35,2],[46,1],[17,1]]],['1 apple',[[23,1]]],['2 rotis, low-salt chickpea curry, salad, curd',[[5,2],[9,.5],[13,1],[15,1]]],['Low-salt chickpea sundal (1/2 cup), black tea',[[39,1],[44,1]]],['Low-salt rasam, brown rice, fish, vegetables',[[38,1],[6,1],[19,1],[11,1]]]]],heart:[[['Ragi porridge, almonds, apple',[[1,1],[25,1],[23,1]]],['Buttermilk',[[16,1]]],['2 rotis, dal, spinach, salad, curd',[[5,2],[7,1],[12,1],[13,1],[15,1]]],['Chickpea sundal (1/2 cup), black tea',[[39,1],[44,1]]],['Soup, 2 rotis, grilled skinless chicken breast, greens',[[14,1],[5,2],[20,1],[12,1]]]],[['Moong dal dosa (2) with sambar, papaya',[[34,2],[8,1],[24,1]]],['1 apple',[[23,1]]],['Brown rice, sambar, vegetables, salad, buttermilk',[[6,1],[8,1],[11,1],[13,1],[16,1]]],['Moong sprouts salad',[[10,1]]],['Rasam, 2 rotis, grilled fish, greens',[[38,1],[5,2],[19,1],[12,1]]]]],bone:[[['Oats cooked in milk, almonds',[[0,1],[17,.5],[25,1]]],['Buttermilk',[[16,1]]],['2 rotis, vegetable kurma, dal, salad, curd',[[5,2],[36,1],[7,.75],[13,1],[15,1]]],['Curd with papaya',[[15,1],[24,1]]],['Rasam, white rice, fish or tofu, spinach',[[38,1],[37,1],[19,1],[12,1]]]],[['Ragi dosa (2) with sambar, 1 glass milk',[[35,2],[8,1],[17,1]]],['1 banana',[[22,1]]],['Brown rice, dal, spinach, salad, curd',[[6,1],[7,1],[12,1],[13,1],[15,1]]],['Milk and a few walnuts',[[17,1],[26,.5]]],['2 rotis, small portion lean chicken or mutton curry, mixed vegetables',[[5,2],[31,.75],[11,1]]]]],kidney:[[['Small portion vegetable upma, weak tea',[[3,.75],[44,1]]],['1 apple',[[23,1]]],['1 cup white rice, small dal, ridge gourd sabzi, small curd',[[37,1],[7,.5],[11,1],[15,.5]]],['Papaya (1/2 cup)',[[24,.5]]],['2 rotis, cauliflower sabzi',[[5,2],[11,1]]]],[['Plain dosa (1) with a little mint chutney, weak tea',[[33,1],[46,.5],[44,1]]],['1 apple',[[23,1]]],['White rice, small portion of fish, bottle gourd sabzi',[[37,1],[19,.75],[11,1]]],['Unsalted puffed rice (murmura)',[]],['2 idli with low-salt chutney',[[2,1]]]]],weak:[[['Oatmeal with milk and 1 egg',[[0,1],[17,1],[18,1]]],['Curd with banana',[[15,1],[22,1]]],['White rice, dal, fish curry, vegetables',[[37,1],[7,1],[19,1],[11,1]]],['Milk and almonds',[[17,1],[25,1]]],['Soup, 2 rotis, lean beef, pork or mutton curry (about 100 g), vegetables',[[14,1],[5,2],[28,1],[11,1]]]],[['Moong dal dosa (3) with sambar and peanut chutney, 1 egg',[[34,3],[8,1],[48,1],[18,1]]],['1 glass milk',[[17,1]]],['2 rotis, dal, chicken curry, salad',[[5,2],[7,1],[20,1],[13,1]]],['Sprouts with walnuts',[[10,1],[26,1]]],['2 rotis, vegetable kurma, egg, greens',[[5,2],[36,1],[18,1],[12,1]]]]]};
+// Additional health conditions requested for the bitely profile.
+Object.assign(C,{
+ ckd:["Chronic kidney disease (CKD)","Kidney nutrition depends on kidney function, blood tests, medicines and dialysis status. Protein, sodium, potassium, phosphorus and fluids may need individual limits. Follow your nephrologist or renal dietitian; do not use a generic kidney diet."],
+ copd:["COPD","Choose regular, manageable meals with adequate energy and protein if advised. Smaller meals may feel easier when breathless. Fluid, salt and nutrition needs vary; ask your care team or dietitian."],
+ cancer:["Cancer","Nutrition needs vary by cancer type, treatment, appetite and side effects. Prioritise food safety, hydration and enough energy/protein as tolerated; ask the oncology team for personalised advice. Food is not a cancer treatment."],
+ cvd:["Cardiovascular disease","Emphasise vegetables, fruit, legumes, whole grains, nuts and suitable unsaturated fats; limit excess sodium and highly processed foods. Follow individual advice on fluids, salt and fats."],
+ stroke:["Stroke recovery / prevention","Needs vary with swallowing, mobility, medicines and other conditions. If swallowing is difficult, use only the texture and fluid thickness prescribed by the speech-language therapist. Ask the care team for a personalised plan."]
+});
+Object.assign(DP,{
+ ckd:{t:"Chronic kidney disease (CKD) — clinician-guided nutrition",w:"CKD diets are highly individual. The right choices depend on stage, blood potassium/phosphorus, urine output, medicines and whether dialysis is used. This app cannot calculate a safe renal diet. Follow your nephrologist or renal dietitian before changing protein, potassium, phosphorus, sodium or fluid intake.",f:"Foods and portions specifically approved by your renal dietitian; suitable home-cooked meals with measured portions.",l:"Do not automatically follow generic advice to increase protein, potassium-rich foods or fluids. Avoid potassium-based salt substitutes unless approved.",m:[["Breakfast","A familiar breakfast in the portion and food choices approved by your renal dietitian"],["Mid-morning","A snack and drink within your prescribed plan"],["Lunch","A balanced meal using your clinician-approved portions"],["Evening","A suitable snack selected with your renal dietitian"],["Dinner","A balanced meal following your individual renal plan"]],n:"This is a planning reminder, not a sample renal prescription. Ask your care team for a written food, fluid and portion guide."},
+ copd:{t:"COPD nutrition support",w:"General education only. Needs differ with breathing effort, weight changes, medicines and other conditions. Seek urgent medical help for sudden or severe breathing difficulty.",f:"Small, regular meals; protein-containing foods such as eggs, curd, dal, fish or tofu as tolerated; easy-to-prepare foods when fatigue is high.",l:"Very large meals if they worsen breathlessness. Avoid foods only if they trigger symptoms or your clinician advises it.",m:[["Breakfast","Oats or idli with curd"],["Mid-morning","Fruit or a small yoghurt"],["Lunch","Rice or roti, dal or egg, cooked vegetables"],["Evening","Milk or a small handful of nuts, if suitable"],["Dinner","Soft khichdi with vegetables and a protein food"]],n:"If meals make breathing harder, ask your respiratory team about meal timing, posture and dietitian support. Follow any prescribed fluid or sodium limits."},
+ cancer:{t:"Nutrition during cancer care",w:"Cancer and its treatments can change appetite, taste, digestion and food-safety needs. This sample is not a treatment and may not suit treatment-related restrictions. Ask the oncology team for an individual plan.",f:"Foods the person can tolerate; protein and energy sources such as eggs, dairy, dal, tofu, fish or chicken where appropriate; safely washed and properly cooked foods.",l:"Avoiding entire food groups without clinical advice, unverified supplements, and foods restricted by the oncology team because of infection risk or treatment interactions.",m:[["Breakfast","Oats or idli with a tolerated protein food"],["Mid-morning","Pasteurised yoghurt or a well-washed fruit"],["Lunch","Rice or roti, dal or another tolerated protein, cooked vegetables"],["Evening","A small nourishing snack that is easy to tolerate"],["Dinner","Soft khichdi, soup with protein, or another tolerated meal"]],n:"Tell the oncology team about weight loss, poor intake, nausea, mouth sores or swallowing problems. A cancer dietitian can adapt texture and nutrition needs."},
+ cvd:{t:"Cardiovascular health eating pattern",w:"General heart-healthy guidance, not a substitute for treatment or an individual plan. Follow clinician advice, especially if heart failure, kidney disease or fluid limits are present.",f:"Vegetables, fruit, beans and lentils, whole grains, nuts in suitable portions, and fish or other lean protein; use unsaturated oils in modest amounts.",l:"Excess salt, processed meats, frequent deep-fried foods, and foods high in saturated or trans fats.",m:[["Breakfast","Oats or ragi porridge with fruit"],["Mid-morning","A fruit or unsalted nuts"],["Lunch","Brown rice or roti, dal, vegetables and salad"],["Evening","Unsweetened buttermilk or roasted chana"],["Dinner","Vegetable-rich meal with beans, fish or tofu"]],n:"Choose lower-sodium options and discuss personalised sodium, fluid and fat targets with your clinician."},
+ stroke:{t:"Nutrition after stroke",w:"Swallowing safety comes first. If there is coughing, choking, a wet voice or difficulty swallowing, seek assessment. Use prescribed food textures and thickened fluids exactly as directed by the care team.",f:"A balanced pattern with vegetables, fruit, whole grains and suitable protein, adapted to swallowing ability and other health conditions.",l:"Any food texture or liquid consistency that has not been cleared as safe; excess sodium and highly processed foods if advised to limit them.",m:[["Breakfast","Texture-appropriate oats or soft idli, only if cleared as safe"],["Mid-morning","Texture-appropriate fruit or yoghurt, as prescribed"],["Lunch","Soft rice or suitable alternative, dal and well-cooked vegetables"],["Evening","A prescribed-texture snack"],["Dinner","Soft, balanced meal with an appropriate protein source"]],n:"A speech-language therapist and dietitian should guide texture, fluid thickness, nutrition and feeding support. Seek emergency help for new stroke symptoms."}
+});
+// Food examples are illustrative only; the CKD plan intentionally avoids assigning generic food portions.
+Object.assign(MM,{
+ ckd:[[],[],[],[],[]],
+ copd:[[[0,1],[17,1]],[[15,1]],[[37,1],[7,1],[11,1],[18,1]],[[16,1]],[[14,1],[7,1],[18,1]]],
+ cancer:[[[0,1],[17,1]],[[15,1]],[[37,1],[7,1],[11,1],[18,1]],[[16,1]],[[14,1],[5,1],[18,1]]],
+ cvd:[[[0,1],[23,1]],[[25,1]],[[6,1],[7,1],[11,1],[13,1]],[[39,1]],[[14,1],[5,1],[19,1],[12,1]]],
+ stroke:[[[0,1],[15,1]],[[24,1]],[[37,1],[7,1],[11,1]],[[15,1]],[[14,1],[7,1],[18,1]]]
+});
+
+const VR=(k,v)=>v==0||!AL[k]?{m:DP[k].m,it:MM[k]}:{m:AL[k][v-1].map((x,i)=>[DP[k].m[i][0],x[0]]),it:AL[k][v-1].map(x=>x[1])};
+let pd=(new Date().getDay()+6)%7,pv=pd%3;
+let S={p:{age:65,sex:"f",w:65,h:158,act:1.2,goal:0,cond:[]},log:{}},tab="today",day=key(new Date()),rg="d";
+function key(d){return d.toLocaleDateString("en-CA")}
+try{const s=localStorage.getItem("nt50");if(s)S=JSON.parse(s)}catch(e){}
+function save(){try{localStorage.setItem("nt50",JSON.stringify(S))}catch(e){}}
+const kc=(p,c,f)=>Math.round(4*p+4*c+9*f);
+function tg(){const p=S.p,b=10*p.w+6.25*p.h-5*p.age+(p.sex=="m"?5:-161);const k=Math.round(b*p.act*(1+p.goal)/10)*10;const kid=p.cond.includes("kidney");return{k,pr:Math.round(p.w*(kid?.8:1.1)),bmr:Math.round(b)}}
+const tot=d=>(S.log[d]||[]).reduce((a,e)=>({k:a.k+e.k,p:a.p+e.p,c:a.c+e.c,f:a.f+e.f}),{k:0,p:0,c:0,f:0});
+function shift(n){const d=new Date(day+"T12:00");d.setDate(d.getDate()+n);day=key(d);render()}
+function add(n,p,c,f,meal,q){q=q||1;(S.log[day]=S.log[day]||[]).push({n:(q!=1?q+"× ":"")+n,m:meal,p:p*q,c:c*q,f:f*q,k:kc(p,c,f)*q});save();render()}
+function del(i){S.log[day].splice(i,1);save();render()}
+function fo(q){q=q.toLowerCase();return F.map((f,i)=>f[0].toLowerCase().includes(q)?`<option value="${i}">${f[0]} (${f[1]}) · ${kc(f[2],f[3],f[4])} kcal</option>`:"").join("")}
+function flt(){document.getElementById("fs").innerHTML=fo(document.getElementById("fl").value)}
+function addFood(){const sv=document.getElementById("fs").value;if(sv==="")return;const f=F[+sv];add(f[0],f[2],f[3],f[4],ml(),+document.getElementById("fq").value||1)}
+function addCustom(){const g=i=>+document.getElementById(i).value||0;const n=document.getElementById("cn").value||"Custom food";const k=g("ck");if(!k&&!g("cp")&&!g("cc")&&!g("cf"))return;
+ if(g("cp")||g("cc")||g("cf"))add(n,g("cp"),g("cc"),g("cf"),ml());else{(S.log[day]=S.log[day]||[]).push({n,m:ml(),p:0,c:0,f:0,k});save();render()}}
+const ml=()=>document.getElementById("ml").value;
+function sample(){const T=tg().k;for(let i=1;i<=75;i++){const d=new Date();d.setDate(d.getDate()-i);const v=.75+Math.random()*.45;S.log[key(d)]=[{n:"Sample day",m:"Lunch",k:Math.round(T*v),p:Math.round(S.p.w*(.7+Math.random()*.6)),c:Math.round(T*v*.5/4),f:Math.round(T*v*.28/9)}]}save();render()}
+function setP(k,v){S.p[k]=isNaN(+v)||v===""?v:+v;save();render()}
+function tgl(c){const a=S.p.cond,i=a.indexOf(c);i<0?a.push(c):a.splice(i,1);S.p.none=false;save();render()}
+function noneC(){S.p.none=!S.p.none;if(S.p.none)S.p.cond=[];save();render()}
+function series(){const out=[],now=new Date();const avg=ds=>{const t=ds.filter(d=>(S.log[d]||[]).length).map(d=>tot(d).k);return t.length?Math.round(t.reduce((a,b)=>a+b,0)/t.length):0};
+ if(rg=="d")for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);out.push({l:d.toLocaleDateString("en",{weekday:"short"}),v:tot(key(d)).k})}
+ else if(rg=="w")for(let w=7;w>=0;w--){const ds=[];for(let i=0;i<7;i++){const d=new Date(now);d.setDate(d.getDate()-w*7-i);ds.push(key(d))}out.push({l:w?w+"w ago":"This wk",v:avg(ds)})}
+ else for(let m=5;m>=0;m--){const d=new Date(now.getFullYear(),now.getMonth()-m,1),ds=[];while(d.getMonth()==new Date(now.getFullYear(),now.getMonth()-m,1).getMonth()){ds.push(key(d));d.setDate(d.getDate()+1)}out.push({l:new Date(now.getFullYear(),now.getMonth()-m,1).toLocaleDateString("en",{month:"short"}),v:avg(ds)})}
+ return out}
+function chart(){const s=series(),T=tg().k,mx=Math.max(T*1.3,...s.map(x=>x.v)),W=600,H=220,bw=W/s.length;
+ let h=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average calories">`;
+ s.forEach((x,i)=>{const bh=x.v/mx*170,y=190-bh,ok=x.v&&Math.abs(x.v-T)<=T*.1;h+=`<rect x="${i*bw+bw*.18}" y="${y}" width="${bw*.64}" height="${bh}" rx="5" fill="var(--ac)" opacity="${ok?1:.55}"/><text x="${i*bw+bw/2}" y="${H-6}" text-anchor="middle">${x.l}</text>${x.v?`<text x="${i*bw+bw/2}" y="${y-4}" text-anchor="middle">${x.v}</text>`:""}`});
+ const gy=190-T/mx*170;h+=`<line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="var(--wn)" stroke-dasharray="6 4" stroke-width="2"/><text x="4" y="${gy-4}" style="fill:var(--wn)">Goal ${T}</text></svg>`;
+ const f=s.filter(x=>x.v),a=f.length?Math.round(f.reduce((q,x)=>q+x.v,0)/f.length):0;return{h,a,n:f.filter(x=>Math.abs(x.v-T)<=T*.1).length,t:f.length}}
+function render(){
+ document.getElementById("nav").innerHTML=[["today","Today"],["plan","Diet Plan"],["trends","Trends"],["me","Profile"]].map(([k,l])=>`<button class="${tab==k?"on":""}" onclick="tab='${k}';render()">${l}</button>`).join("");
+ const T=tg(),v=document.getElementById("v");
+ if(tab=="today"){const t=tot(day),L=S.log[day]||[],pc=Math.min(100,t.k/T.k*100),left=T.k-t.k,e=t.k||1;
+  const lab=day==key(new Date())?"Today":new Date(day+"T12:00").toLocaleDateString("en",{weekday:"long",day:"numeric",month:"short"});
+  v.innerHTML=`<div class="card"><div class="row"><button onclick="shift(-1)">◀ Back</button><h2 style="text-align:center;margin:0">${lab}</h2><button onclick="shift(1)">Next ▶</button></div>
+  <p class="big" style="margin-top:12px">${t.k} <span class="mu">of ${T.k} kcal</span></p><div class="bar"><i style="width:${pc}%"></i></div>
+  <p>${left>=0?left+" kcal left for today":"<b style='color:var(--wn)'>"+(-left)+" kcal over your goal</b>"}</p>
+  <div class="m"><div><b>${Math.round(t.p)} / ${T.pr} g</b>Protein (${Math.round(t.p*4/e*100)}%)</div><div><b>${Math.round(t.c)} g</b>Carbs (${Math.round(t.c*4/e*100)}%)</div><div><b>${Math.round(t.f)} g</b>Fat (${Math.round(t.f*9/e*100)}%)</div></div></div>
+  <div class="card"><h2>Add food</h2><div class="row"><select id="ml"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select><input id="fl" placeholder="Search foods" oninput="flt()"><select id="fs">${fo("")}</select><input id="fq" type="number" min=".5" step=".5" value="1" aria-label="Servings"><button class="pr" onclick="addFood()">Add</button></div>
+  <details style="margin-top:12px"><summary>Food not listed? Add your own</summary><div class="row" style="margin-top:8px"><input id="cn" placeholder="Name"><input id="ck" type="number" placeholder="kcal (or fill macros)"><input id="cp" type="number" placeholder="Protein g"><input id="cc" type="number" placeholder="Carbs g"><input id="cf" type="number" placeholder="Fat g"><button onclick="addCustom()">Add</button></div></details></div>
+  <div class="card"><h2>Eaten ${lab.toLowerCase()}</h2>${L.length?L.map((x,i)=>`<div class="it"><span><b>${x.n}</b><br><span class="mu">${x.m} · P${Math.round(x.p)} C${Math.round(x.c)} F${Math.round(x.f)} g</span></span><span>${x.k} kcal <button onclick="del(${i})" aria-label="Delete">✕</button></span></div>`).join(""):"<p class='mu'>Nothing logged yet.</p>"}</div>
+  <div class="card"><h2>Tips for you</h2>${tips()}</div>`}
+ else if(tab=="trends"){const c=chart();v.innerHTML=`<div class="card"><h2>Average daily calories</h2><div class="row">${[["d","Days"],["w","Weeks"],["m","Months"]].map(([k,l])=>`<button class="${rg==k?"on":""}" onclick="rg='${k}';render()">${l}</button>`).join("")}</div><div class="ov">${c.h}</div>
+  <p>Average: <b>${c.a} kcal</b> · Within 10% of goal: <b>${c.n} of ${c.t}</b> periods</p><p class="mu">Weeks and months average only the days you logged. Dark bars are within 10% of your goal.</p></div>
+  <div class="card"><p class="mu">Presenting this project? Fill the charts with 75 days of made-up data (it adds to your log).</p><button onclick="sample()">Load sample data</button></div>`}
+ else if(tab=="plan")v.innerHTML=plan();else v.innerHTML=`<div class="card"><h2>About me</h2><div class="row"><div><label>Age</label><input type="number" min="50" value="${S.p.age}" onchange="setP('age',this.value)"></div><div><label>Sex</label><select onchange="setP('sex',this.value)"><option value="f" ${S.p.sex=="f"?"selected":""}>Female</option><option value="m" ${S.p.sex=="m"?"selected":""}>Male</option></select></div><div><label>Weight (kg)</label><input type="number" value="${S.p.w}" onchange="setP('w',this.value)"></div><div><label>Height (cm)</label><input type="number" value="${S.p.h}" onchange="setP('h',this.value)"></div></div>
+  <div class="row" style="margin-top:10px"><div><label>Activity</label><select onchange="setP('act',this.value)">${[[1.2,"Mostly sitting"],[1.375,"Light walking"],[1.55,"Active daily"]].map(([a,l])=>`<option value="${a}" ${S.p.act==a?"selected":""}>${l}</option>`).join("")}</select></div><div><label>Goal</label><select onchange="setP('goal',this.value)">${[[0,"Maintain weight"],[-.12,"Lose weight gently"],[.1,"Gain weight (underweight)"]].map(([a,l])=>`<option value="${a}" ${S.p.goal==a?"selected":""}>${l}</option>`).join("")}</select></div></div></div>
+  <div class="card"><h2>Health conditions</h2><div class="row"><button class="${S.p.none?"on":""}" onclick="noneC()">✓ No health conditions</button>${Object.keys(C).map(k=>`<button class="${S.p.cond.includes(k)?"on":""}" onclick="tgl('${k}')">${C[k][0]}</button>`).join("")}</div></div>
+  <div class="card"><h2>Your daily targets</h2><p><b>${T.k} kcal</b> and <b>${T.pr} g protein</b>.</p><p class="mu">Method: Mifflin–St Jeor resting energy (${T.bmr} kcal) × activity × goal. Food energy is computed from macros with Atwater factors (4 kcal/g protein and carbohydrate, 9 kcal/g fat), which are averages of heats of combustion corrected for digestion. Older adults generally need about 1.0–1.2 g protein per kg to protect muscle.</p></div>`}
+function plan(){const T=tg(),c=S.p.cond,ks=c.length?c:["general"],sp=[["Breakfast",.25],["Mid-morning",.1],["Lunch",.3],["Evening",.1],["Dinner",.25]];
+ let nt=NT;NT="";let h=(nt?`<div class="wn" style="background:var(--ac2);border-color:var(--ac)">${nt}</div>`:"")+`<div class="card"><h2>Your calorie split</h2><p class="mu">Target ${T.k} kcal a day, spread over small regular meals:</p>${sp.map(([n,p])=>`<div class="it"><span>${n}</span><b>${Math.round(T.k*p/10)*10} kcal</b></div>`).join("")}</div>`;
+ h+=`<div class="card"><h2>Weekly menu</h2><div class="row">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((n,i)=>`<button class="${pd==i?"on":""}" style="flex:1 1 56px;padding:6px 2px" onclick="pd=${i};pv=${i%3};render()">${n}</button>`).join("")}</div><p class="mu">Meals rotate through 3 hand-checked menus so you do not eat the same thing every day. Every menu follows the same limits for your condition.</p></div>`;
+ if(!c.length)h+=`<div class="wn">${S.p.none?"You chose no health conditions, so this is the general healthy-ageing plan. It aims to keep you well and help prevent diabetes, high blood pressure, heart disease and bone loss.":"Choose your health conditions in Profile to get a tailored plan. Showing the general plan for now."}</div>`;
+ if(c.length>1)h+=`<div class="wn">You chose several conditions. Where plans disagree, follow the stricter limit and ask your doctor or dietitian.</div>`;
+ return h+ks.map(k=>{const d=DP[k];return `<div class="card"><h2>${d.t}</h2>${d.w?`<div class="wn">${d.w}</div>`:""}<p><b>Favour:</b> ${d.f}</p><p><b>Limit:</b> ${d.l}</p><div class="row" style="margin-top:12px"><h2 style="margin:0;font-size:19px">Sample day</h2><button class="pr" onclick="addPlan('${k}',-1)">Log whole day</button></div>${VR(k,pv).m.map((x,i)=>{const kk=k==="ckd"?0:mk(VR(k,pv).it[i]||[]);return `<div class="it"><span><b>${x[0]}</b><br><span class="mu">${x[1]}</span></span><span style="text-align:right;white-space:nowrap">${kk?`${kk} kcal<br><button onclick="addPlan('${k}',${i})">+ Log</button>`:""}</span></div>`}).join("")}<p class="mu">${d.n}</p></div>`}).join("")}
+function tips(){const c=S.p.cond;let h=c.length?c.map(k=>`<div class="wn"><b>${C[k][0]}:</b> ${C[k][1]}</div>`).join(""):"";
+ if((S.log[day]||[]).some(e=>/beef|pork|mutton/i.test(e.n))&&(c.includes("heart")||c.includes("kidney")||c.includes("bp")))h+=`<div class="wn"><b>Red meat logged:</b> beef, pork and mutton are higher in saturated fat and are usually limited with heart disease, high blood pressure or kidney disease. Keep portions small and check with your doctor or dietitian.</div>`;
+ return h+`<ul><li>Eat protein at every meal and fill half your plate with vegetables.</li><li>Drink water regularly, as thirst fades with age.</li><li>Choose whole, home-cooked food over packaged snacks.</li></ul>`}
+render();
+</script></body></html>
